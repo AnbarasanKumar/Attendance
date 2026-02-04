@@ -8,6 +8,7 @@ import AttendanceList from "../components/AttendanceList";
 import MarkForm from "../components/MarkForm";
 import MarkList from "../components/MarkList";
 import Analytics from "../components/Analytics";
+import StudentSummary from "../components/StudentSummary";
 
 export default function Dashboard() {
   const [students, setStudents] = useState([]);
@@ -42,6 +43,8 @@ export default function Dashboard() {
         </p>
       </div>
 
+      <StudentSummary students={students} />
+
       {/* STUDENT SECTION */}
       <div className="row g-4 mb-4">
         <div className="col-lg-4">
@@ -64,6 +67,7 @@ export default function Dashboard() {
               <StudentList
                 students={students}
                 onSelect={loadDetails}
+                selectedId={selectedId}
               />
             </div>
           </div>
